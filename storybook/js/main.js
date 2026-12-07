@@ -360,7 +360,7 @@
         return;
       }
       var pg = el('div', { class: 'pg' + (p.tight ? ' pg--tight' : ''), 'data-place': p.place || 'top' });
-      if (p.fade) page.classList.add('is-fade');
+      if (typeof p.fade === 'function' ? p.fade(c) : p.fade) page.classList.add('is-fade');
       if (p.low) pg.classList.add('pg--low');   // 글을 쪽 맨 아래 가까이 (#5 8쪽 보랏빛 연기 위)
       if (p.window) {
         page.classList.add('has-image', 'has-window'); page.append(roomWindow(leaf));
@@ -3406,7 +3406,8 @@
       sc.pages.forEach(function (p) { if (typeof p.image === 'string') add(p.image); });
     });
     S.foods.forEach(function (f) { add(f.image); });
-    S.tastes.forEach(function (t) { add(t.image); });
+    // 맛 그림: 16쪽(오른쪽 반)과 15쪽(왼쪽 반, ?v= 앞의 .jpg만 바꾼 이름)
+    S.tastes.forEach(function (t) { add(t.image); add(t.image.replace('.jpg', '-l.jpg')); });
     ['assets/backgrounds/08-spoon.png', 'assets/backgrounds/08-soup-raw.png'].forEach(add);
     var next = function () {
       var u = urls.shift();
