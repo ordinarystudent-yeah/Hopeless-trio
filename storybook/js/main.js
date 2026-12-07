@@ -3406,8 +3406,7 @@
       sc.pages.forEach(function (p) { if (typeof p.image === 'string') add(p.image); });
     });
     S.foods.forEach(function (f) { add(f.image); });
-    // 맛 그림: 16쪽(오른쪽 반)과 15쪽(왼쪽 반, ?v= 앞의 .jpg만 바꾼 이름)
-    S.tastes.forEach(function (t) { add(t.image); add(t.image.replace('.jpg', '-l.jpg')); });
+    S.tastes.forEach(function (t) { add(t.image); });
     ['assets/backgrounds/08-spoon.png', 'assets/backgrounds/08-soup-raw.png'].forEach(add);
     var next = function () {
       var u = urls.shift();

@@ -76,7 +76,6 @@
   ];
 
   /* ---------- #9 스프의 맛 3종 ---------- */
-  function tasteArt(c) { return !!(c.taste && c.taste.id !== 'custom'); }   // 고른 맛 그림(15·16쪽)이 있는지
   var tastes = [
     { id: 'galaxy', label: '은하수가 퍼지는 듯한 달콤한 맛', short: '달콤한 맛', image: 'assets/backgrounds/09-taste-galaxy.jpg?v=2', emoji: '🌌', glow: '#5a4f9a' },
     { id: 'spark', label: '별빛이 입 안에서 터지는 듯한 짜릿한 맛', short: '짜릿한 맛', image: 'assets/backgrounds/09-taste-spark.jpg?v=2', emoji: '✨', glow: '#8a6a24' },
@@ -266,16 +265,16 @@
       id: 'taste', act: 3, tone: 'gold', no: '9', asks: ['taste'], spreadAsks: [],
       image: 'assets/backgrounds/09-taste.jpg', alt: '별빛스프의 맛이 소용돌이처럼 퍼지는 순간',
       // '무슨 맛이 났나요?'는 이 펼침면 앞의 묻는 화면에서 회전 카드로 고른다.
-      // 고른 맛마다 펼침면 그림 한 장을 반으로 잘라 쓴다: 15쪽 = 09-taste-<맛>-l.jpg (왼쪽 반), 16쪽 = 09-taste-<맛>.jpg (오른쪽 반, 글 없음)
-      // '직접 그리기'를 고르면 15쪽은 펼침면 삽화(09-taste.jpg), 16쪽은 도화지
+      // 15쪽은 펼침면 삽화(09-taste.jpg)로 고정. 16쪽에는 고른 맛 그림(09-taste-<맛>.jpg, 맛 그림 원본의 오른쪽 반)만 (글 없음)
+      // '직접 그리기'를 고르면 16쪽은 도화지
       pages: [
-        { art: 'soup', image: function (c) { return tasteArt(c) ? 'assets/backgrounds/09-taste-' + c.taste.id + '-l.jpg?v=2' : null; } },
+        { art: 'soup' },
         {
           // '직접 그리기'를 고르면 이 쪽이 도화지가 되어 바로 그릴 수 있다
-          image: function (c) { return tasteArt(c) ? 'assets/backgrounds/09-taste-' + c.taste.id + '.jpg?v=2' : null; },
+          image: function (c) { return c.taste && c.taste.id !== 'custom' ? 'assets/backgrounds/09-taste-' + c.taste.id + '.jpg?v=2' : null; },
           widgets: ['taste-draw'],
-          // 직접 그리기일 때만: 15쪽 삽화가 이어지게 왼쪽 1/3은 투명, 거기서부터 서서히 나타난다 (맛 그림은 두 쪽이 그대로 이어지므로 필요 없음)
-          fade: function (c) { return !tasteArt(c); },
+          // 15쪽 삽화가 이어지게: 왼쪽 1/3은 투명, 거기서부터 서서히 나타난다
+          fade: true,
           art: 'starsky'
         }
       ],
@@ -621,7 +620,7 @@
   }
 
   window.StarSoup = {
-    version: '1.57',   // 게시할 때마다 0.01씩 올린다 (1.19 → 1.20 …, index.html의 ?v= 와 맞춘다)
+    version: '1.58',   // 게시할 때마다 0.01씩 올린다 (1.19 → 1.20 …, index.html의 ?v= 와 맞춘다)
     cover: cover,
     acts: acts,
     foods: foods,
